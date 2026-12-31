@@ -1,0 +1,1 @@
+registerProcessor('prise',class extends AudioWorkletProcessor{process(i){const c=i[0][0];if(c){const x=new Float32Array(c.length);for(const q of i[0])for(let j=0;j<x.length;j++)x[j]+=q[j]/i[0].length;this.port.postMessage({f:currentFrame,x},[x.buffer])}return true}})
